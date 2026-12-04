@@ -45,9 +45,7 @@ help:
 	@echo "    make -C verification/formal   [all|sync_fifo|reset_drain|cxl_ucie_bridge|clean]"
 	@echo "    make -C verification/uvm      (VCS UVM stub — local only)"
 	@echo "  rr-build / rr N=<n> JOBS=<j> [SEED=<s>] / rr-triage RUN=<dir> / rr-replay - random regression (verification/random/README.md)"
-	@echo "  swarm      Swarm A (verification) via Claude Code; swarm-rr = Swarm B (random regression); swarm-dry = show the command"
-	@echo "  batch      the Railway batch (docker/entrypoint.sh ci); board = swarm status; heavy T=<t> = one heavy target at a time"
-	@echo "  swarm-profile / swarm-kit-check   print .claude/swarm.env / check kit drift (shared kit: markrthomas/dv-swarm-kit)"
+	@$(MAKE) --no-print-directory help-kit
 
 # Verilator RTL lint (no testbench; delegates to directed/ which runs from repo root).
 lint:
